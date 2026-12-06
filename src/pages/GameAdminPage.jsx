@@ -20,7 +20,7 @@ import AdminDieEditorBar from './game-admin/AdminDieEditorBar'
 import HistoryPanel from './game-admin/HistoryPanel'
 import DicePanel from './game-admin/DicePanel'
 import MiniScoreHeader from './game-admin/MiniScoreHeader'
-import MiniActionRow from './game-admin/MiniActionRow'
+import OpponentTurnBanner from '../lib/donjon/OpponentTurnBanner'
 import ComponentsUsed from '../styleguide/ComponentsUsed'
 
 const FAZE_TAHU = [
@@ -125,6 +125,7 @@ export default function GameAdminPage() {
   const [isPlacingDie, setIsPlacingDie] = useState(false)
   // Active player — 0 = P1 red, 1 = P2 blue.
   const [activePlayerIdx] = useState(0)
+  const activePlayer = { ...playerColors[activePlayerIdx], name: activePlayerIdx === 0 ? 'Red' : 'Blue' }
 
   const boardWithIds = useMemo(() => withDieIds(board), [board])
   const dice = useMemo(() => collectDice(boardWithIds), [boardWithIds])
@@ -226,12 +227,11 @@ export default function GameAdminPage() {
       <ComponentsUsed items={[
         { name: 'DeviceFrame',        slug: 'device-frame',         library: 'shared', role: 'PC rámeček obrazovky' },
         { name: 'VPCounter',          slug: 'vp-counter',           library: 'donjon', role: 'Skóre header s VP, hráči a tahem (přes MiniScoreHeader)' },
-        { name: 'ActionBar',          slug: 'action-bar',           library: 'donjon', role: 'Spodní pás akcí (přes MiniActionRow)' },
+        { name: 'OpponentTurnBanner', slug: 'opponent-turn-banner', library: 'donjon', role: 'Výzva „(barva) tah — vyber kostku", dokud není kostka vybraná' },
         { name: 'EventLog',           slug: 'event-log',            library: 'donjon', role: 'Historie tahů (přes HistoryPanel)' },
         { name: 'DieFace',            slug: 'die-face',             library: 'donjon', role: 'Vykreslení kostky v panelech i editoru' },
 
         { name: 'MiniScoreHeader',    slug: 'mini-score-header',    library: 'donjon', role: 'Horní score header obrazovky (page-local)' },
-        { name: 'MiniActionRow',      slug: 'mini-action-row',      library: 'donjon', role: 'Spodní pás akcí, když není kostka vybraná (page-local)' },
         { name: 'HistoryPanel',       slug: 'history-panel',        library: 'donjon', role: 'Levý sidebar s Game log (page-local wrapper nad EventLog)' },
         { name: 'DicePanel',          slug: 'dice-panel',           library: 'donjon', role: 'Pravý sidebar Kostky na plánu (page-local)' },
         { name: 'DieChipPicker',      slug: 'die-chip-picker',      library: 'donjon', role: 'Oktagonální skupiny kostek v DicePanel (page-local)' },
@@ -305,7 +305,7 @@ export default function GameAdminPage() {
                   </div>
                 </div>
                 {/* Bottom strip — context-sensitive.
-                    No die selected → normal MiniActionRow.
+                    No die selected → OpponentTurnBanner prompting a pick.
                     Die selected    → inline value + position editor. */}
                 {selectedDie
                   ? <AdminDieEditorBar
@@ -316,7 +316,14 @@ export default function GameAdminPage() {
                       onCancelPlacing={() => setIsPlacingDie(false)}
                       onDeselect={() => { setSelectedDieId(null); setIsPlacingDie(false) }}
                     />
-                  : <MiniActionRow actions={SCREEN_ACTIONS} />}
+                  : <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 8px 8px' }}>
+                      <OpponentTurnBanner
+                        player={activePlayer}
+                        size="xs"
+                        message={`${activePlayer.name} tah — vyber kostku`}
+                      />
+                    </div>
+                }
               </div>
             </DeviceFrame>
 
