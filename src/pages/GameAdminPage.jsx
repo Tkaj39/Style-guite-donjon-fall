@@ -6,13 +6,8 @@
 import { useMemo, useState } from 'react'
 import { ShowcasePage, Section } from '../styleguide/ShowcasePage'
 import DeviceFrame from '../styleguide/DeviceFrame'
-import VPCounter from '../lib/donjon/VPCounter'
-import ActionBar from '../lib/donjon/ActionBar'
 import { playerColors } from '../lib/donjon/playerColors'
-import {
-  MoveIcon, SwordIcon, ShieldIcon,
-  TowerIcon, TowerCollapseIcon, RerollIcon,
-} from '../lib/donjon/icons'
+import { SwordIcon, ShieldIcon } from '../lib/donjon/icons'
 import { textMid, textLow, surface2, borderDefault } from '../lib/tkajui/tokens'
 
 import EditableGameBoard from './game-admin/EditableGameBoard'
@@ -55,12 +50,6 @@ const INITIAL_BOARD = [
   [E(), E(), E(), E(), E(), E(), E()],
   [E(), E(), E(), E(), E(), E()],
   [B2(1), B2(2), B2(3), B2(4), B2(5)],
-]
-
-const SCREEN_ACTIONS = [
-  { label: 'Pohyb kostky', icon: <MoveIcon />,          variant: 'move'    },
-  { label: 'Pohyb věže',   icon: <TowerIcon />,         variant: 'default' },  { label: 'Kolaps věže',  icon: <TowerCollapseIcon />, variant: 'attack'  },
-  { label: 'Přehazování',  icon: <RerollIcon />,        variant: 'special' },
 ]
 
 /* ── Mock game log for the <EventLog> ────────────────────────────────────
@@ -367,7 +356,7 @@ export default function GameAdminPage() {
   )
 }
 
-/* ── Inlined mini surface pieces ─────────────────────────────────────────
-   MiniScoreHeader and MiniActionRow live in src/pages/game-admin/ now;
-   this file wires them to local state + the canonical action set. */
+/* ── Page-local wrappers ───────────────────────────────────────────────────
+   MiniScoreHeader and HistoryPanel live under src/pages/game-admin/;
+   die editor UI is imported from src/lib/donjon. */
 
