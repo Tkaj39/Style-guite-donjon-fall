@@ -1,14 +1,12 @@
 /* ── AdminDieEditorBar ─────────────────────────────────────────────────────
-   Slot-in replacement for MiniActionRow inside the game-admin DeviceFrame.
-   Shown while a die is selected: row of 1-6 value chips + Position toggle
-   + Clear selection. Wrapped in the donjon octagonal shell to match the
-   other HUD panels (EventLog, DieChipPicker groups, DonjonCard).
+   Bottom bar for game admin while a die is selected: 1–6 value chips,
+   position toggle, clear selection. Octagonal donjon shell (not gameplay).
    ────────────────────────────────────────────────────────────────────── */
 import { useId } from 'react'
-import DieFace from '../../lib/donjon/DieFace'
-import { gold, goldDim, bg2, bgDeep, textHigh, textLow } from '../../lib/donjon/tokens'
-import { octagon, octagonInner } from '../../lib/shared/octagon'
-import { RohOrnament, ornamentHForCx } from '../../lib/donjon/Ornaments'
+import DieFace from './DieFace'
+import { gold, goldDim, bg2, bgDeep, textHigh, textLow } from './tokens'
+import { octagon, octagonInner } from '../shared/octagon'
+import { RohOrnament, ornamentHForCx } from './Ornaments'
 
 function ValueChip({ v, color, active, onClick }) {
   return (
@@ -37,12 +35,12 @@ function ValueChip({ v, color, active, onClick }) {
 }
 
 export default function AdminDieEditorBar({
-  die,                 // currently selected die { id, playerColor, value, row, col }
+  die,
   isPlacing,
-  onChangeValue,       // (value) => void
-  onStartPlacing,      // () => void
-  onCancelPlacing,     // () => void
-  onDeselect,          // () => void
+  onChangeValue,
+  onStartPlacing,
+  onCancelPlacing,
+  onDeselect,
 }) {
   if (!die) return null
 
@@ -53,19 +51,15 @@ export default function AdminDieEditorBar({
 
   return (
     <div style={{
-      /* Shell is centered horizontally so it keeps the bottom-bar vibe
-         without stretching across the full frame width. */
       display: 'flex',
       justifyContent: 'center',
       padding: '6px 8px 8px',
     }}>
-      {/* Outer octagonal border shell — gold rim via border-trick. */}
       <div style={{
         clipPath: octagon(cx),
         background: goldDim,
         padding: 1,
       }}>
-        {/* Inner panel — deep-blue fill + the actual controls. */}
         <div style={{
           position: 'relative',
           clipPath: octagonInner(cx, 1),
@@ -77,7 +71,6 @@ export default function AdminDieEditorBar({
           gap: 12,
           flexWrap: 'wrap',
         }}>
-          {/* Die identifier */}
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
             fontSize: '0.625rem', fontWeight: 600, letterSpacing: '0.08em',
@@ -88,7 +81,6 @@ export default function AdminDieEditorBar({
             <span>r{die.row}·c{die.col}</span>
           </div>
 
-          {/* Values 1–6 */}
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, position: 'relative', zIndex: 1 }}>
             {[1, 2, 3, 4, 5, 6].map(v => (
               <ValueChip
@@ -101,7 +93,6 @@ export default function AdminDieEditorBar({
             ))}
           </div>
 
-          {/* Position + Deselect */}
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, position: 'relative', zIndex: 1 }}>
             <button
               type="button"
@@ -141,7 +132,6 @@ export default function AdminDieEditorBar({
             </button>
           </div>
 
-          {/* Corner ornaments — match EventLog / DieChipPicker treatment. */}
           <RohOrnament h={rohH} uid={`${uid}l`} />
           <RohOrnament h={rohH} uid={`${uid}r`} flip />
           <RohOrnament h={rohH} uid={`${uid}lb`} bottom />

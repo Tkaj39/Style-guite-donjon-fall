@@ -1,21 +1,19 @@
 /* ── DieChipPicker ───────────────────────────────────────────────────────
-   Chip picker used by the admin dice panel. Layout modes:
+   Chip picker for admin dice tooling. Layout modes:
      - omit both → horizontal scrollable row of individual chips
      - columns={N} → N-column grid of individual chips
      - groupByColor → one dark block per player colour, each a vertical
        stack of borderless dice; selected die itself glows instead of
        getting a frame.
-   Page-local. */
-import DieFace from '../../lib/donjon/DieFace'
-import { accent, borderDefault, surface2, surface3, textMid, textLow } from '../../lib/tkajui/tokens'
-import { gold, goldDim, bgDeep } from '../../lib/donjon/tokens'
-import { octagon, octagonInner } from '../../lib/shared/octagon'
-import { RohOrnament, ornamentHForCx } from '../../lib/donjon/Ornaments'
+   ────────────────────────────────────────────────────────────────────── */
 import { useId } from 'react'
+import DieFace from './DieFace'
+import { accent, borderDefault, surface2, surface3, textMid, textLow } from '../tkajui/tokens'
+import { gold, goldDim, bgDeep } from './tokens'
+import { octagon, octagonInner } from '../shared/octagon'
+import { RohOrnament, ornamentHForCx } from './Ornaments'
 
 function GroupedByColor({ dice, selectedDieId, onSelectDie }) {
-  // Preserve first-seen order per playerColor so the groups show up
-  // in the order the dice sit on the board.
   const groups = []
   const byColor = new Map()
   for (const d of dice) {
@@ -27,7 +25,6 @@ function GroupedByColor({ dice, selectedDieId, onSelectDie }) {
     byColor.get(d.playerColor).items.push(d)
   }
 
-  // Octagonal shell geometry — same pattern as DonjonCard / EventLog.
   const cx   = 8
   const rohH = ornamentHForCx(cx, 'roh')
   const rawId = useId()
@@ -43,13 +40,11 @@ function GroupedByColor({ dice, selectedDieId, onSelectDie }) {
       {groups.map((g, gi) => {
         const uid = `${uidBase}g${gi}`
         return (
-          /* Outer border shell — gold rim around the clip-path octagon. */
           <div key={gi} style={{
             clipPath: octagon(cx),
             background: goldDim,
             padding: 1,
           }}>
-            {/* Inner panel — donjon dark bg + the actual dice stack. */}
             <div style={{
               position: 'relative',
               clipPath: octagonInner(cx, 1),
@@ -98,7 +93,6 @@ function GroupedByColor({ dice, selectedDieId, onSelectDie }) {
                 )
               })}
 
-              {/* Corner ornaments — match EventLog / DonjonCard treatment. */}
               <RohOrnament h={rohH} uid={`${uid}l`} />
               <RohOrnament h={rohH} uid={`${uid}r`} flip />
               <RohOrnament h={rohH} uid={`${uid}lb`} bottom />

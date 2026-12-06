@@ -1,6 +1,6 @@
 /* ── AdminDiePositionTool ──────────────────────────────────────────────── */
 import Button from '../../lib/tkajui/Button'
-import DieChipPicker from './DieChipPicker'
+import DieChipPicker from '../../lib/donjon/DieChipPicker'
 import { textMid, textLow, accent } from '../../lib/tkajui/tokens'
 
 export default function AdminDiePositionTool({

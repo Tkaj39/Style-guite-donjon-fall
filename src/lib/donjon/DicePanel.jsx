@@ -1,7 +1,7 @@
 /* ── DicePanel ────────────────────────────────────────────────────────────
-   Right in-frame sidebar for the game admin: "Kostky na plánu" title plus
-   a grouped-by-colour DieChipPicker. Keeps all the sidebar styling in one
-   place so GameAdminPage only wires the data in. */
+   Right in-frame sidebar for game admin: title plus grouped-by-colour
+   DieChipPicker. For QA/debug surfaces (not standard gameplay).
+   ────────────────────────────────────────────────────────────────────── */
 import DieChipPicker from './DieChipPicker'
 
 export default function DicePanel({

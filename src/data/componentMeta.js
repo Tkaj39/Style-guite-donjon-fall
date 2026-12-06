@@ -2730,7 +2730,7 @@ export const componentMeta = {
   },
 
   'dice-panel': {
-    description: 'Game Admin right in-frame sidebar: "Kostky na plánu" title + grouped-by-colour <DieChipPicker>. Page-local, lives under src/pages/game-admin/.',
+    description: 'Game Admin right in-frame sidebar: "Kostky na plánu" title + grouped-by-colour <DieChipPicker>. Exported from donjon-fall-ui (src/lib/donjon/).',
     subcategory: 'exclusive',
     status: 'documented',
     showcaseRoute: '/game-admin',
@@ -2746,7 +2746,7 @@ export const componentMeta = {
   },
 
   'die-chip-picker': {
-    description: 'Chip picker for dice in the Game Admin. Three layout modes: default horizontal scroll row, columns={N} grid, or groupByColor — one donjon octagonal shell per player colour with corner RohOrnaments and a gold-glow highlight on the DieFace itself for the selected die. Page-local.',
+    description: 'Chip picker for dice in the Game Admin. Three layout modes: default horizontal scroll row, columns={N} grid, or groupByColor — one donjon octagonal shell per player colour with corner RohOrnaments and a gold-glow highlight on the DieFace itself for the selected die. Exported from donjon-fall-ui (src/lib/donjon/).',
     subcategory: 'exclusive',
     status: 'documented',
     showcaseRoute: '/game-admin',
@@ -2778,7 +2778,7 @@ export const componentMeta = {
   },
 
   'admin-die-editor-bar': {
-    description: 'Game Admin bottom bar shown while a die is selected: identifier, 1–6 value chips (via <DieFace>) and a "Změnit pozici"/"Zruš umístění" toggle + clear-selection button. Wrapped in the donjon octagonal shell (gold rim + bgDeep fill + 4 RohOrnaments). Page-local.',
+    description: 'Game Admin bottom bar shown while a die is selected: identifier, 1–6 value chips (via <DieFace>) and a "Změnit pozici"/"Zruš umístění" toggle + clear-selection button. Wrapped in the donjon octagonal shell (gold rim + bgDeep fill + 4 RohOrnaments). Exported from donjon-fall-ui (src/lib/donjon/).',
     subcategory: 'exclusive',
     status: 'documented',
     showcaseRoute: '/game-admin',

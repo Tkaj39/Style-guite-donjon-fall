@@ -16,9 +16,9 @@ import {
 import { textMid, textLow, surface2, borderDefault } from '../lib/tkajui/tokens'
 
 import EditableGameBoard from './game-admin/EditableGameBoard'
-import AdminDieEditorBar from './game-admin/AdminDieEditorBar'
+import AdminDieEditorBar from '../lib/donjon/AdminDieEditorBar'
 import HistoryPanel from './game-admin/HistoryPanel'
-import DicePanel from './game-admin/DicePanel'
+import DicePanel from '../lib/donjon/DicePanel'
 import MiniScoreHeader from './game-admin/MiniScoreHeader'
 import MiniActionRow from './game-admin/MiniActionRow'
 import ComponentsUsed from '../styleguide/ComponentsUsed'
@@ -233,10 +233,10 @@ export default function GameAdminPage() {
         { name: 'MiniScoreHeader',    slug: 'mini-score-header',    library: 'donjon', role: 'Horní score header obrazovky (page-local)' },
         { name: 'MiniActionRow',      slug: 'mini-action-row',      library: 'donjon', role: 'Spodní pás akcí, když není kostka vybraná (page-local)' },
         { name: 'HistoryPanel',       slug: 'history-panel',        library: 'donjon', role: 'Levý sidebar s Game log (page-local wrapper nad EventLog)' },
-        { name: 'DicePanel',          slug: 'dice-panel',           library: 'donjon', role: 'Pravý sidebar Kostky na plánu (page-local)' },
-        { name: 'DieChipPicker',      slug: 'die-chip-picker',      library: 'donjon', role: 'Oktagonální skupiny kostek v DicePanel (page-local)' },
+        { name: 'DicePanel',          slug: 'dice-panel',           library: 'donjon', role: 'Pravý sidebar Kostky na plánu' },
+        { name: 'DieChipPicker',      slug: 'die-chip-picker',      library: 'donjon', role: 'Oktagonální skupiny kostek v DicePanel' },
         { name: 'EditableGameBoard',  slug: 'editable-game-board',  library: 'donjon', role: 'Interaktivní hexagonální plán (page-local)' },
-        { name: 'AdminDieEditorBar',  slug: 'admin-die-editor-bar', library: 'donjon', role: 'Dolní bar hodnoty + pozice při vybrání kostky (page-local)' },
+        { name: 'AdminDieEditorBar',  slug: 'admin-die-editor-bar', library: 'donjon', role: 'Dolní bar hodnoty + pozice při vybrání kostky' },
       ]} />
 
       <Section

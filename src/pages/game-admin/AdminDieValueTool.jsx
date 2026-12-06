@@ -1,6 +1,6 @@
 /* ── AdminDieValueTool ─────────────────────────────────────────────────── */
 import Button from '../../lib/tkajui/Button'
-import DieChipPicker from './DieChipPicker'
+import DieChipPicker from '../../lib/donjon/DieChipPicker'
 import { textMid, textLow } from '../../lib/tkajui/tokens'
 
 export default function AdminDieValueTool({

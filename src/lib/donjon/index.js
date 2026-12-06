@@ -512,6 +512,40 @@ export { default as ActionBar } from './ActionBar'
 export { default as OpponentTurnBanner } from './OpponentTurnBanner'
 
 /**
+ * DieChipPicker — selectable die chips for admin/debug tooling. Layout:
+ * horizontal row, `columns` grid, or `groupByColor` (octagonal shell per colour).
+ * @prop {Array<{id, value, playerColor, row, col}>} dice
+ * @prop {string|null} selectedDieId
+ * @prop {(id: string) => void} onSelectDie
+ * @prop {number} [columns]
+ * @prop {boolean} [groupByColor]
+ */
+export { default as DieChipPicker } from './DieChipPicker'
+
+/**
+ * DicePanel — right sidebar for admin screens: title + colour-grouped DieChipPicker.
+ * @prop {DieItem[]} dice
+ * @prop {string|null} selectedDieId
+ * @prop {(id: string) => void} onSelectDie
+ * @prop {string} [title]
+ * @prop {number} [width]
+ * @prop {number} [maxHeight]
+ */
+export { default as DicePanel } from './DicePanel'
+
+/**
+ * AdminDieEditorBar — bottom bar while a die is selected in admin mode:
+ * value 1–6 chips, position toggle, deselect. Not for production gameplay.
+ * @prop {{ id, playerColor, value, row, col }} die
+ * @prop {boolean} isPlacing
+ * @prop {(value: number) => void} onChangeValue
+ * @prop {() => void} onStartPlacing
+ * @prop {() => void} onCancelPlacing
+ * @prop {() => void} onDeselect
+ */
+export { default as AdminDieEditorBar } from './AdminDieEditorBar'
+
+/**
  * List of game events with auto-scroll to the most recent.
  * Types: gain(green) · loss(red) · event(gold) · warning(amber) · system(grey)
  * @prop {Array<{id?, type, text, detail?, round?}>} events - Log entries
