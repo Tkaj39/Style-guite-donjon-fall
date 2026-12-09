@@ -10,12 +10,16 @@ import { playerColors } from '../lib/donjon/playerColors'
 import { SwordIcon, ShieldIcon } from '../lib/donjon/icons'
 import { textMid, textLow, surface2, borderDefault } from '../lib/tkajui/tokens'
 
-import EditableGameBoard from './game-admin/EditableGameBoard'
-import AdminDieEditorBar from '../lib/donjon/AdminDieEditorBar'
-import HistoryPanel from './game-admin/HistoryPanel'
-import DicePanel from '../lib/donjon/DicePanel'
-import MiniScoreHeader from './game-admin/MiniScoreHeader'
-import OpponentTurnBanner from '../lib/donjon/OpponentTurnBanner'
+import {
+  EditableGameBoard,
+  HistoryPanel,
+  MiniScoreHeader,
+} from './game-admin'
+import {
+  AdminDieEditorBar,
+  DicePanel,
+  OpponentTurnBanner,
+} from '../lib/donjon'
 import ComponentsUsed from '../styleguide/ComponentsUsed'
 
 const FAZE_TAHU = [

@@ -239,6 +239,29 @@ selBgMagic   = '#2F2544'
 
   tkajui ↔ donjon are paired 1:1 on every default.
 
+### Component exports — REQUIRED
+
+**Every component is a `default export` AND is reachable through a
+barrel `index.js`.** If it can't be imported from one canonical path,
+it does not exist for the rest of the codebase.
+
+1. **Library components** (`src/lib/donjon/*.jsx`, `src/lib/tkajui/*.jsx`,
+   `src/lib/shared/*.jsx`) — re-export from the library's `index.js`
+   with a short JSDoc block. Importers use
+   `import { MyComponent } from 'donjon-fall-ui'` (or the matching lib).
+2. **Page-local component collections** (`src/pages/<page>/*.jsx` folder
+   with multiple pieces that belong together, e.g. `src/pages/game-admin/`)
+   must ship an `index.js` barrel re-exporting every component in the
+   folder. Lets any page import `{ HistoryPanel, DicePanel } from
+   './game-admin'` instead of file-by-file deep imports.
+3. **One-off page helpers** (a single private function tucked inside a
+   page file) are exempt — they stay un-exported.
+4. Components with a `componentMeta` entry MUST land in the barrel —
+   otherwise their chip on `/components/:slug` resolves to a stub.
+
+> ✅ When you add a new component file, add the barrel entry in the same
+> commit. CI picks this up via the architectureContract test suite.
+
 ---
 
 ## Adding a new component — checklist
@@ -253,6 +276,14 @@ src/lib/tkajui/MyComponent.jsx     ← for TkajUI
 - Import colors exclusively from `./tokens`
 - No inline `@keyframes` — add to `src/index.css`
 - JSDoc with prop descriptions
+- **Must have a `default export`** and be reachable via a barrel — see
+  the *Component exports* rule below.
+
+### 1b. Barrel re-export (REQUIRED)
+Add the component to the library's `index.js` barrel so it can be
+imported from one canonical path — `import { MyComponent } from
+'donjon-fall-ui'` (or `'tkajui'`). Page-local collections follow the
+same rule — see *Component exports* below.
 
 ### 2. Showcase page
 ```
