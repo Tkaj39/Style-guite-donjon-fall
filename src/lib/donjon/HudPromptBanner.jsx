@@ -1,4 +1,4 @@
-/* ── OpponentTurnBanner ────────────────────────────────────────────────────
+/* ── HudPromptBanner ────────────────────────────────────────────────────
    HUD banner shown in place of the ActionBar when it is not this player's
    turn. Octagonal shell with a gold border; the body is painted in the
    on-turn player's DARK variant, the "<Name> turn" message in the PRIMARY
@@ -36,9 +36,9 @@ const SIZE_DIMS = {
  *
  * {isMyTurn
  *   ? <ActionBar actions={myActions} size="sm" />
- *   : <OpponentTurnBanner player={playerColors[activePlayerIdx]} size="sm" />}
+ *   : <HudPromptBanner player={playerColors[activePlayerIdx]} size="sm" />}
  */
-export default function OpponentTurnBanner({
+export default function HudPromptBanner({
   player,
   size = 'sm',
   message,

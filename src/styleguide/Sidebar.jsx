@@ -472,12 +472,12 @@ export const sections = [
         ],
       },
       {
-        to: '/opponent-turn-banner', label: 'OpponentTurnBanner',
+        to: '/hud-prompt-banner', label: 'HudPromptBanner',
         children: [
-          { to: '/opponent-turn-banner#zakladni',       label: 'Základní použití' },
-          { to: '/opponent-turn-banner#velikosti',      label: 'Velikosti' },
-          { to: '/opponent-turn-banner#varianty-barev', label: 'Barvy hráčů' },
-          { to: '/opponent-turn-banner#vlastni-text',   label: 'Vlastní text' },
+          { to: '/hud-prompt-banner#zakladni',       label: 'Základní použití' },
+          { to: '/hud-prompt-banner#velikosti',      label: 'Velikosti' },
+          { to: '/hud-prompt-banner#varianty-barev', label: 'Barvy hráčů' },
+          { to: '/hud-prompt-banner#vlastni-text',   label: 'Vlastní text' },
         ],
       },
       {

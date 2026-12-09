@@ -18,7 +18,7 @@ import {
 import {
   AdminDieEditorBar,
   DicePanel,
-  OpponentTurnBanner,
+  HudPromptBanner,
 } from '../lib/donjon'
 import ComponentsUsed from '../styleguide/ComponentsUsed'
 import { InspectorProvider } from '../styleguide/InspectorContext'
@@ -224,7 +224,7 @@ export default function GameAdminPage() {
       <ComponentsUsed items={[
         { name: 'DeviceFrame',        slug: 'device-frame',         library: 'shared', role: 'PC rámeček obrazovky' },
         { name: 'VPCounter',          slug: 'vp-counter',           library: 'donjon', role: 'Skóre header s VP, hráči a tahem (přes MiniScoreHeader)' },
-        { name: 'OpponentTurnBanner', slug: 'opponent-turn-banner', library: 'donjon', role: 'Výzva „(barva) tah — vyber kostku", dokud není kostka vybraná' },
+        { name: 'HudPromptBanner', slug: 'hud-prompt-banner', library: 'donjon', role: 'Výzva „(barva) tah — vyber kostku", dokud není kostka vybraná' },
         { name: 'EventLog',           slug: 'event-log',            library: 'donjon', role: 'Historie tahů (přes HistoryPanel)' },
         { name: 'DieFace',            slug: 'die-face',             library: 'donjon', role: 'Vykreslení kostky v panelech i editoru' },
 
@@ -317,7 +317,7 @@ export default function GameAdminPage() {
                   </div>
                 </div>
                 {/* Bottom strip — context-sensitive.
-                    No die selected → OpponentTurnBanner prompting a pick.
+                    No die selected → HudPromptBanner prompting a pick.
                     Die selected    → inline value + position editor. */}
                 {selectedDie
                   ? <ComponentOutline name="AdminDieEditorBar">
@@ -330,9 +330,9 @@ export default function GameAdminPage() {
                         onDeselect={() => { setSelectedDieId(null); setIsPlacingDie(false) }}
                       />
                     </ComponentOutline>
-                  : <ComponentOutline name="OpponentTurnBanner">
+                  : <ComponentOutline name="HudPromptBanner">
                       <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 8px 8px' }}>
-                        <OpponentTurnBanner
+                        <HudPromptBanner
                           player={activePlayer}
                           size="xs"
                           message={`${activePlayer.name} tah — vyber kostku`}
