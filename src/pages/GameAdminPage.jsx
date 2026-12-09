@@ -15,11 +15,13 @@ import {
 } from '../lib/donjon/icons'
 import { textMid, textLow, surface2, borderDefault } from '../lib/tkajui/tokens'
 
-import EditableGameBoard from './game-admin/EditableGameBoard'
-import AdminDieEditorBar from './game-admin/AdminDieEditorBar'
-import HistoryPanel from './game-admin/HistoryPanel'
-import DicePanel from './game-admin/DicePanel'
-import MiniScoreHeader from './game-admin/MiniScoreHeader'
+import {
+  EditableGameBoard,
+  AdminDieEditorBar,
+  HistoryPanel,
+  DicePanel,
+  MiniScoreHeader,
+} from './game-admin'
 import OpponentTurnBanner from '../lib/donjon/OpponentTurnBanner'
 import ComponentsUsed from '../styleguide/ComponentsUsed'
 
