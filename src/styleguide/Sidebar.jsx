@@ -47,6 +47,74 @@ export const sections = [
     ],
   },
   {
+    label: 'Obrazovky aplikace',
+    library: 'donjon',
+    items: [
+      {
+        to: '/menu', label: 'Hlavní menu',
+        children: [
+          { to: '/menu#desktop',  label: 'Desktop' },
+          { to: '/menu#tablet',   label: 'Tablet' },
+          { to: '/menu#mobile',   label: 'Mobil' },
+          { to: '/menu#srovnani', label: 'Srovnání' },
+        ],
+      },
+      {
+        to: '/map-select', label: 'Výběr mapy',
+        children: [
+          { to: '/map-select#desktop',    label: 'Desktop' },
+          { to: '/map-select#tablet',     label: 'Tablet' },
+          { to: '/map-select#mobile',     label: 'Mobil' },
+          { to: '/map-select#srovnani',   label: 'Srovnání' },
+          { to: '/map-select#karta-mapy', label: 'Karta mapy' },
+        ],
+      },
+      {
+        to: '/loading-app', label: 'Načítání aplikace',
+        children: [
+          { to: '/loading-app#desktop',  label: 'Desktop' },
+          { to: '/loading-app#tablet',   label: 'Tablet' },
+          { to: '/loading-app#mobile',   label: 'Mobil' },
+          { to: '/loading-app#srovnani', label: 'Srovnání' },
+        ],
+      },
+      {
+        to: '/loading-game', label: 'Načítání hry',
+        children: [
+          { to: '/loading-game#desktop',  label: 'Desktop' },
+          { to: '/loading-game#tablet',   label: 'Tablet' },
+          { to: '/loading-game#mobile',   label: 'Mobil' },
+          { to: '/loading-game#srovnani', label: 'Srovnání' },
+        ],
+      },
+      {
+        to: '/settings', label: 'Nastavení',
+        children: [
+          { to: '/settings#desktop',      label: 'Desktop' },
+          { to: '/settings#tablet',       label: 'Tablet' },
+          { to: '/settings#mobile',       label: 'Mobil' },
+          { to: '/settings#srovnani',     label: 'Srovnání' },
+          { to: '/settings#tab-zvuk',     label: 'Tab — Zvuk' },
+          { to: '/settings#tab-jazyk',    label: 'Tab — Jazyk' },
+          { to: '/settings#tab-ovladani', label: 'Tab — Ovládání' },
+          { to: '/settings#tab-grafika',  label: 'Tab — Grafika' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Administrace',
+    library: 'donjon',
+    items: [
+      {
+        to: '/game-admin', label: 'Game Admin',
+        children: [
+          { to: '/game-admin#dice',  label: 'Kostky — hodnota + pozice' },
+        ],
+      },
+    ],
+  },
+  {
     label: 'Foundations',
     items: [
       {
@@ -504,74 +572,6 @@ export const sections = [
           { to: '/screens#mobile',        label: 'Mobil — 375px' },
           { to: '/screens#cekajici-hrac', label: 'Čekající hráč' },
           { to: '/screens#srovnani',      label: 'Srovnání' },
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Obrazovky aplikace',
-    library: 'donjon',
-    items: [
-      {
-        to: '/menu', label: 'Hlavní menu',
-        children: [
-          { to: '/menu#desktop',  label: 'Desktop' },
-          { to: '/menu#tablet',   label: 'Tablet' },
-          { to: '/menu#mobile',   label: 'Mobil' },
-          { to: '/menu#srovnani', label: 'Srovnání' },
-        ],
-      },
-      {
-        to: '/map-select', label: 'Výběr mapy',
-        children: [
-          { to: '/map-select#desktop',    label: 'Desktop' },
-          { to: '/map-select#tablet',     label: 'Tablet' },
-          { to: '/map-select#mobile',     label: 'Mobil' },
-          { to: '/map-select#srovnani',   label: 'Srovnání' },
-          { to: '/map-select#karta-mapy', label: 'Karta mapy' },
-        ],
-      },
-      {
-        to: '/loading-app', label: 'Načítání aplikace',
-        children: [
-          { to: '/loading-app#desktop',  label: 'Desktop' },
-          { to: '/loading-app#tablet',   label: 'Tablet' },
-          { to: '/loading-app#mobile',   label: 'Mobil' },
-          { to: '/loading-app#srovnani', label: 'Srovnání' },
-        ],
-      },
-      {
-        to: '/loading-game', label: 'Načítání hry',
-        children: [
-          { to: '/loading-game#desktop',  label: 'Desktop' },
-          { to: '/loading-game#tablet',   label: 'Tablet' },
-          { to: '/loading-game#mobile',   label: 'Mobil' },
-          { to: '/loading-game#srovnani', label: 'Srovnání' },
-        ],
-      },
-      {
-        to: '/settings', label: 'Nastavení',
-        children: [
-          { to: '/settings#desktop',      label: 'Desktop' },
-          { to: '/settings#tablet',       label: 'Tablet' },
-          { to: '/settings#mobile',       label: 'Mobil' },
-          { to: '/settings#srovnani',     label: 'Srovnání' },
-          { to: '/settings#tab-zvuk',     label: 'Tab — Zvuk' },
-          { to: '/settings#tab-jazyk',    label: 'Tab — Jazyk' },
-          { to: '/settings#tab-ovladani', label: 'Tab — Ovládání' },
-          { to: '/settings#tab-grafika',  label: 'Tab — Grafika' },
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Administrace',
-    library: 'donjon',
-    items: [
-      {
-        to: '/game-admin', label: 'Game Admin',
-        children: [
-          { to: '/game-admin#dice',  label: 'Kostky — hodnota + pozice' },
         ],
       },
     ],
