@@ -21,6 +21,9 @@ import {
   OpponentTurnBanner,
 } from '../lib/donjon'
 import ComponentsUsed from '../styleguide/ComponentsUsed'
+import { InspectorProvider } from '../styleguide/InspectorContext'
+import ComponentOutline from '../styleguide/ComponentOutline'
+import InspectorToggle from '../styleguide/InspectorToggle'
 
 const FAZE_TAHU = [
   { id: 'pohyb',  label: 'Pohyb' },
@@ -212,6 +215,7 @@ export default function GameAdminPage() {
   }
 
   return (
+    <InspectorProvider>
     <ShowcasePage
       library="donjon"
       title="Game Admin"
@@ -237,11 +241,18 @@ export default function GameAdminPage() {
         title="Admin panel"
         description="Nahoře nástroj pro posloupnost tahů (ovládá celý výhled), vlevo editovatelná obrazovka v DeviceFrame, vpravo tooling pro manipulaci s kostkami v TkajUI paletě (studené modré = debug nástroje) oproti teplé zlaté hře."
       >
+        {/* Inspector toggle — hover nad chipem v Použité komponenty
+            komponentu zvýrazní, klik na ni přesune a bleskne; toggle
+            rozsvítí všechny najednou. */}
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 12 }}>
+          <InspectorToggle />
+        </div>
         <div style={{
           display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap',
         }}>
           {/* LEFT — editable game view with in-frame history + dice sidebars */}
           <div style={{ flex: '1 1 480px', minWidth: 480 }}>
+            <ComponentOutline name="DeviceFrame">
             <DeviceFrame type="desktop">
               {/* Grass wrapper spans the whole frame interior so the score
                   header, side panels and bottom bar all sit on the meadow
@@ -254,12 +265,14 @@ export default function GameAdminPage() {
                 backgroundSize: '256px 256px',
                 backgroundRepeat: 'repeat',
               }}>
-                <MiniScoreHeader
-                  players={scorePlayers}
-                  turn={turn}
-                  phaseLabel={phaseLabel}
-                  activeIdx={activePlayerIdx}
-                />
+                <ComponentOutline name="MiniScoreHeader">
+                  <MiniScoreHeader
+                    players={scorePlayers}
+                    turn={turn}
+                    phaseLabel={phaseLabel}
+                    activeIdx={activePlayerIdx}
+                  />
+                </ComponentOutline>
                 {/* History (L) | Board (center) | Dice list (R) — side
                     panels are capped to ~80 % of the board height and
                     vertically centered next to it. */}
@@ -273,7 +286,9 @@ export default function GameAdminPage() {
                   minHeight: 0,
                 }}>
                   <div id="history">
-                    <HistoryPanel events={TURN_EVENTS} />
+                    <ComponentOutline name="HistoryPanel">
+                      <HistoryPanel events={TURN_EVENTS} />
+                    </ComponentOutline>
                   </div>
 
                   <div style={{
@@ -281,44 +296,53 @@ export default function GameAdminPage() {
                     alignItems: 'center', justifyContent: 'center',
                     overflow: 'hidden',
                   }}>
-                    <EditableGameBoard
-                      board={boardWithIds}
-                      selectedDieId={selectedDieId}
-                      isPlacing={isPlacingDie}
-                      onCellClick={handleCellClick}
-                    />
+                    <ComponentOutline name="EditableGameBoard">
+                      <EditableGameBoard
+                        board={boardWithIds}
+                        selectedDieId={selectedDieId}
+                        isPlacing={isPlacingDie}
+                        onCellClick={handleCellClick}
+                      />
+                    </ComponentOutline>
                   </div>
 
                   <div id="dice">
-                    <DicePanel
-                      dice={dice}
-                      selectedDieId={selectedDieId}
-                      onSelectDie={(id) => { setSelectedDieId(id); setIsPlacingDie(false) }}
-                    />
+                    <ComponentOutline name="DicePanel">
+                      <DicePanel
+                        dice={dice}
+                        selectedDieId={selectedDieId}
+                        onSelectDie={(id) => { setSelectedDieId(id); setIsPlacingDie(false) }}
+                      />
+                    </ComponentOutline>
                   </div>
                 </div>
                 {/* Bottom strip — context-sensitive.
                     No die selected → OpponentTurnBanner prompting a pick.
                     Die selected    → inline value + position editor. */}
                 {selectedDie
-                  ? <AdminDieEditorBar
-                      die={selectedDie}
-                      isPlacing={isPlacingDie}
-                      onChangeValue={(v) => setDieValue(selectedDieId, v)}
-                      onStartPlacing={() => setIsPlacingDie(true)}
-                      onCancelPlacing={() => setIsPlacingDie(false)}
-                      onDeselect={() => { setSelectedDieId(null); setIsPlacingDie(false) }}
-                    />
-                  : <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 8px 8px' }}>
-                      <OpponentTurnBanner
-                        player={activePlayer}
-                        size="xs"
-                        message={`${activePlayer.name} tah — vyber kostku`}
+                  ? <ComponentOutline name="AdminDieEditorBar">
+                      <AdminDieEditorBar
+                        die={selectedDie}
+                        isPlacing={isPlacingDie}
+                        onChangeValue={(v) => setDieValue(selectedDieId, v)}
+                        onStartPlacing={() => setIsPlacingDie(true)}
+                        onCancelPlacing={() => setIsPlacingDie(false)}
+                        onDeselect={() => { setSelectedDieId(null); setIsPlacingDie(false) }}
                       />
-                    </div>
+                    </ComponentOutline>
+                  : <ComponentOutline name="OpponentTurnBanner">
+                      <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 8px 8px' }}>
+                        <OpponentTurnBanner
+                          player={activePlayer}
+                          size="xs"
+                          message={`${activePlayer.name} tah — vyber kostku`}
+                        />
+                      </div>
+                    </ComponentOutline>
                 }
               </div>
             </DeviceFrame>
+            </ComponentOutline>
 
             {/* Reset — plain button below the frame */}
             <div style={{ marginTop: 12, display: 'flex', justifyContent: 'flex-end' }}>
@@ -357,6 +381,7 @@ export default function GameAdminPage() {
         </ul>
       </Section>
     </ShowcasePage>
+    </InspectorProvider>
   )
 }
 

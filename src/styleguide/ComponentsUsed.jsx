@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Section } from './ShowcasePage'
+import { useInspector } from './InspectorContext'
 import { gold, goldDim, textMid, bg2, bg3 } from '../lib/donjon/tokens'
 
 /* ── Library labels — krátká jmenovka vedle každého chipu. ── */
@@ -19,6 +20,8 @@ const LIB_ORDER = ['donjon', 'tkajui', 'shared']
  * @param {Array<{name: string, library: 'donjon' | 'tkajui' | 'shared', role?: string}>} props.items
  */
 export default function ComponentsUsed({ items }) {
+  const { setHighlightedName, focusByName } = useInspector()
+
   if (!items?.length) return null
 
   // Group by library, preserving insertion order inside each group.
@@ -28,6 +31,13 @@ export default function ComponentsUsed({ items }) {
     ;(groups[key] ||= []).push(it)
   }
   const presentLibs = LIB_ORDER.filter(l => groups[l]?.length)
+
+  // Chip highlight handlers wired into the inspector context. Hover
+  // temporarily flashes the component on the live preview; click both
+  // scrolls to it and flashes it (the Link navigation still fires).
+  const handleEnter = (name) => () => setHighlightedName(name)
+  const handleLeave = () => setHighlightedName(null)
+  const handleClick = (name) => () => focusByName(name)
 
   return (
     <Section
@@ -102,6 +112,9 @@ export default function ComponentsUsed({ items }) {
                       style={{ ...chipStyle, cursor: 'pointer' }}
                       title={it.role ?? undefined}
                       className="donjon-components-used-chip"
+                      onMouseEnter={handleEnter(it.name)}
+                      onMouseLeave={handleLeave}
+                      onClick={handleClick(it.name)}
                     >
                       {inner}
                     </Link>
@@ -112,6 +125,10 @@ export default function ComponentsUsed({ items }) {
                     key={`${it.name}-${i}`}
                     style={chipStyle}
                     title={it.role ?? undefined}
+                    className="donjon-components-used-chip"
+                    onMouseEnter={handleEnter(it.name)}
+                    onMouseLeave={handleLeave}
+                    onClick={handleClick(it.name)}
                   >
                     {inner}
                   </div>
