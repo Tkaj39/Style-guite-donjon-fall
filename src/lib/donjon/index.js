@@ -497,7 +497,7 @@ export { default as ActionTile } from './ActionTile'
 export { default as ActionBar } from './ActionBar'
 
 /**
- * OpponentTurnBanner — HUD banner shown in place of the ActionBar when
+ * HudPromptBanner — HUD banner shown in place of the ActionBar when
  * the viewing player is NOT on turn. Solid player-color fill + short
  * "<Color> turn" message. Height matches ActionTile per size (xs/sm/md),
  * so it is a drop-in replacement in the HUD strip.
@@ -507,9 +507,9 @@ export { default as ActionBar } from './ActionBar'
  * @example
  * {isMyTurn
  *   ? <ActionBar actions={myActions} size="sm" />
- *   : <OpponentTurnBanner player={activePlayer} size="sm" />}
+ *   : <HudPromptBanner player={activePlayer} size="sm" />}
  */
-export { default as OpponentTurnBanner } from './OpponentTurnBanner'
+export { default as HudPromptBanner } from './HudPromptBanner'
 
 /**
  * DieChipPicker — selectable die chips for admin/debug tooling. Layout:

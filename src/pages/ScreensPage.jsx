@@ -3,7 +3,7 @@ import { goldDim } from '../lib/donjon/tokens'
 import DieFace from '../lib/donjon/DieFace'
 import VPCounter from '../lib/donjon/VPCounter'
 import ActionBar from '../lib/donjon/ActionBar'
-import OpponentTurnBanner from '../lib/donjon/OpponentTurnBanner'
+import HudPromptBanner from '../lib/donjon/HudPromptBanner'
 import { playerColors } from '../lib/donjon/playerColors'
 import { MoveIcon, SwordIcon, ShieldIcon, TowerIcon, TowerCollapseIcon, RerollIcon } from '../lib/donjon/icons'
 import DonjonBadge from '../lib/donjon/DonjonBadge'
@@ -183,14 +183,14 @@ function MiniActionRow({ scale = 1 }) {
   )
 }
 
-/* Waiting-player strip — OpponentTurnBanner in place of the ActionBar.
+/* Waiting-player strip — HudPromptBanner in place of the ActionBar.
    Takes the on-turn player and the same `scale` used by MiniActionRow so
    the banner shrinks to fit the preview frame. */
 function MiniWaitingBanner({ scale = 1, player }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'center', flexShrink: 0, paddingBottom: 6, padding: '0 10px 6px' }}>
       <div style={{ transform: `scale(${scale})`, transformOrigin: 'bottom center', width: '100%', maxWidth: 420 }}>
-        <OpponentTurnBanner player={player} size="xs" />
+        <HudPromptBanner player={player} size="xs" />
       </div>
     </div>
   )
@@ -324,7 +324,7 @@ export default function ScreensPage() {
         { name: 'DieFace', slug: 'die-face', library: 'donjon', role: 'Kostka hráče na základnovém hexu' },
         { name: 'VPCounter', slug: 'vp-counter', library: 'donjon', role: 'Skóre header s VP, hráči a tahem' },
         { name: 'ActionBar', slug: 'action-bar', library: 'donjon', role: 'Spodní pás akčních tlačítek (hráč na tahu)' },
-        { name: 'OpponentTurnBanner', slug: 'opponent-turn-banner', library: 'donjon', role: 'Spodní banner čekajícího hráče — barva soupeře' },
+        { name: 'HudPromptBanner', slug: 'hud-prompt-banner', library: 'donjon', role: 'Spodní banner čekajícího hráče — barva soupeře' },
         { name: 'DonjonBadge', slug: 'donjon-badge', library: 'donjon', role: 'Popisky layoutu v sekci Srovnání' },
         { name: 'DeviceFrame', slug: 'device-frame', library: 'shared', role: 'Rámeček zařízení pro náhled obrazovky' },
       ]} />
@@ -368,7 +368,7 @@ export default function ScreensPage() {
       <Section
         id="cekajici-hrac"
         title="Perspektiva čekajícího hráče"
-        description="Pokud není hráč na tahu, spodní pás akčních tlačítek je nahrazen OpponentTurnBanner s barvou soupeře — zlatý okraj, tmavá výplň v jeho barvě, text v jeho primární barvě. Výška zůstává stejná jako ActionBar, takže se layout nerozbije."
+        description="Pokud není hráč na tahu, spodní pás akčních tlačítek je nahrazen HudPromptBanner s barvou soupeře — zlatý okraj, tmavá výplň v jeho barvě, text v jeho primární barvě. Výška zůstává stejná jako ActionBar, takže se layout nerozbije."
       >
         <Preview>
           <ComparisonRow waiting activePlayer={playerColors[0]} />

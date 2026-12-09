@@ -1,4 +1,4 @@
-import OpponentTurnBanner from '../lib/donjon/OpponentTurnBanner'
+import HudPromptBanner from '../lib/donjon/HudPromptBanner'
 import ActionBar from '../lib/donjon/ActionBar'
 import { ShowcasePage, Section, Preview, CodeBlock } from '../styleguide/ShowcasePage'
 import { SwordIcon, ShieldIcon, MoveIcon, TowerIcon } from '../lib/donjon/icons'
@@ -21,17 +21,17 @@ const DEMO_ACTIONS = [
   { label: 'Věž',      icon: <TowerIcon />,  variant: 'special', keycap: 'T' },
 ]
 
-export default function OpponentTurnBannerPage() {
+export default function HudPromptBannerPage() {
   return (
     <ShowcasePage
-      title="OpponentTurnBanner"
+      title="HudPromptBanner"
       description="HUD banner showing, in place of the inactive ActionBar, whose turn it currently is. Octagonal shell with a gold border; body paints the on-turn player's dark variant and the message the primary variant."
-      componentSlugs={['opponent-turn-banner']}
+      componentSlugs={['hud-prompt-banner']}
     >
       <Section
         id="zakladni"
         title="Základní použití"
-        description="Pokud je hráč na tahu → ActionBar. Pokud ne → OpponentTurnBanner s barvou soupeře. Player object pochází z playerColors."
+        description="Pokud je hráč na tahu → ActionBar. Pokud ne → HudPromptBanner s barvou soupeře. Player object pochází z playerColors."
       >
         <Preview>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: '100%' }}>
@@ -45,7 +45,7 @@ export default function OpponentTurnBannerPage() {
               <p style={{ fontSize: '0.625rem', opacity: 0.7, margin: '0 0 8px', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                 Pohled čekajícího hráče
               </p>
-              <OpponentTurnBanner player={{ ...BLUE, name: 'Blue' }} size="sm" />
+              <HudPromptBanner player={{ ...BLUE, name: 'Blue' }} size="sm" />
             </div>
           </div>
         </Preview>
@@ -53,7 +53,7 @@ export default function OpponentTurnBannerPage() {
 
 {isMyTurn
   ? <ActionBar actions={myActions} size="sm" />
-  : <OpponentTurnBanner player={playerColors[activePlayerIdx]} size="sm" />}`} />
+  : <HudPromptBanner player={playerColors[activePlayerIdx]} size="sm" />}`} />
       </Section>
 
       <Section
@@ -63,14 +63,14 @@ export default function OpponentTurnBannerPage() {
       >
         <Preview>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, width: '100%' }}>
-            <OpponentTurnBanner player={{ ...RED,  name: 'Red' }}  size="xs" />
-            <OpponentTurnBanner player={{ ...BLUE, name: 'Blue' }} size="sm" />
-            <OpponentTurnBanner player={{ ...RED,  name: 'Red' }}  size="md" />
+            <HudPromptBanner player={{ ...RED,  name: 'Red' }}  size="xs" />
+            <HudPromptBanner player={{ ...BLUE, name: 'Blue' }} size="sm" />
+            <HudPromptBanner player={{ ...RED,  name: 'Red' }}  size="md" />
           </div>
         </Preview>
-        <CodeBlock code={`<OpponentTurnBanner player={playerColors[0]} size="xs" />  {/* Red */}
-<OpponentTurnBanner player={playerColors[1]} size="sm" />  {/* Blue */}
-<OpponentTurnBanner player={playerColors[0]} size="md" />  {/* Red */}`} />
+        <CodeBlock code={`<HudPromptBanner player={playerColors[0]} size="xs" />  {/* Red */}
+<HudPromptBanner player={playerColors[1]} size="sm" />  {/* Blue */}
+<HudPromptBanner player={playerColors[0]} size="md" />  {/* Red */}`} />
       </Section>
 
       <Section
@@ -80,12 +80,12 @@ export default function OpponentTurnBannerPage() {
       >
         <Preview>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%' }}>
-            <OpponentTurnBanner player={{ ...RED,    name: 'Red' }}    size="sm" />
-            <OpponentTurnBanner player={{ ...BLUE,   name: 'Blue' }}   size="sm" />
-            <OpponentTurnBanner player={{ ...GREEN,  name: 'Green' }}  size="sm" />
-            <OpponentTurnBanner player={{ ...YELLOW, name: 'Yellow' }} size="sm" />
-            <OpponentTurnBanner player={{ ...PURPLE, name: 'Purple' }} size="sm" />
-            <OpponentTurnBanner player={{ ...ORANGE, name: 'Orange' }} size="sm" />
+            <HudPromptBanner player={{ ...RED,    name: 'Red' }}    size="sm" />
+            <HudPromptBanner player={{ ...BLUE,   name: 'Blue' }}   size="sm" />
+            <HudPromptBanner player={{ ...GREEN,  name: 'Green' }}  size="sm" />
+            <HudPromptBanner player={{ ...YELLOW, name: 'Yellow' }} size="sm" />
+            <HudPromptBanner player={{ ...PURPLE, name: 'Purple' }} size="sm" />
+            <HudPromptBanner player={{ ...ORANGE, name: 'Orange' }} size="sm" />
           </div>
         </Preview>
       </Section>
@@ -97,11 +97,11 @@ export default function OpponentTurnBannerPage() {
       >
         <Preview>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%' }}>
-            <OpponentTurnBanner player={{ ...BLUE, name: 'Modrý' }} size="sm" message="Modrý je na tahu" />
-            <OpponentTurnBanner player={{ ...RED,  name: 'Red' }}   size="sm" message="Waiting for opponent…" />
+            <HudPromptBanner player={{ ...BLUE, name: 'Modrý' }} size="sm" message="Modrý je na tahu" />
+            <HudPromptBanner player={{ ...RED,  name: 'Red' }}   size="sm" message="Waiting for opponent…" />
           </div>
         </Preview>
-        <CodeBlock code={`<OpponentTurnBanner
+        <CodeBlock code={`<HudPromptBanner
   player={playerColors[1]}      // Blue (primary + dark)
   size="sm"
   message="Modrý je na tahu"
